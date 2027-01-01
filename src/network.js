@@ -284,6 +284,10 @@ export async function ProtocolOverWSHandler(request, config) {
 
   const webSocketPair = new WebSocketPair();
   const [client, webSocket] = Object.values(webSocketPair);
+  // Compat dates >= 2026-03-17 deliver binary frames as Blob by default
+  // (websocket_standard_binary_type). New Pages projects get a recent date,
+  // so force ArrayBuffer before accept() or the VLESS header parses as empty.
+  webSocket.binaryType = "arraybuffer";
   webSocket.accept();
 
   let address = "";
